@@ -1,0 +1,5 @@
+{
+  "id": "task_hard_001",
+  "difficulty": "hard",
+  "query": "SELECT users.country, SUM(orders.amount) as total_spent FROM users JOIN orders ON users.id = orders.user_id WHERE users.id IN (SELECT user_id FROM orders WHERE amount > 1000) GROUP BY users.country ORDER BY total_spent DESC"
+}

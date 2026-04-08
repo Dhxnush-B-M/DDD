@@ -1,0 +1,5 @@
+{
+  "id": "task_medium_001",
+  "difficulty": "medium",
+  "query": "SELECT users.country, orders.amount FROM users JOIN orders ON users.id = orders.user_id WHERE users.age > 25"
+}

@@ -1,0 +1,5 @@
+{
+  "id": "task_easy_001",
+  "difficulty": "easy",
+  "query": "SELECT * FROM users WHERE age = 30"
+}

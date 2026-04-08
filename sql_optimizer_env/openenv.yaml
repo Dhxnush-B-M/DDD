@@ -1,0 +1,48 @@
+name: sql-optimizer
+description: "SQL Query Optimizer RL Environment — optimizes slow SQL queries via discrete action space"
+version: "1.0.0"
+
+entrypoint: inference.py
+
+endpoints:
+  reset: POST /reset
+  step: POST /step
+  state: GET /state
+  infer: POST /infer
+
+action_space:
+  type: Discrete
+  actions:
+    - ADD_INDEX
+    - REMOVE_INDEX
+    - REWRITE_JOIN_ORDER
+    - PUSH_FILTER_DOWN
+    - SIMPLIFY_SUBQUERY
+    - NO_OP
+
+observation_space:
+  type: Dict
+  fields:
+    sql: String
+    schema: Dict
+    indexes: List
+    action_history: List
+    previous_cost: Float
+
+reward_range: [0.0, 1.0]
+
+tasks:
+  - id: task_easy_001
+    difficulty: easy
+    file: easy.json
+  - id: task_medium_001
+    difficulty: medium
+    file: medium.json
+  - id: task_hard_001
+    difficulty: hard
+    file: hard.json
+
+env_vars:
+  - API_BASE_URL
+  - MODEL_NAME
+  - HF_TOKEN

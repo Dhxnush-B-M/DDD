@@ -1,0 +1,7 @@
+Input SQL Query,Optimized SQL Query,Reward Score (0 to 1),Cost Before,Cost After,flag,username,timestamp
+SELECT * FROM users WHERE age = 30,,0,0,0,,,2026-04-05 22:06:40.633296
+SELECT * FROM users WHERE age = 30,SELECT * FROM users WHERE age = 30,1,10730,983,,,2026-04-05 22:06:46.164197
+select * from product;,select * from product;,0,999999,999999,,,2026-04-05 22:07:22.184314
+SELECT * FROM users WHERE age = 30,SELECT * FROM users WHERE age = 30,1,10730,983,,,2026-04-05 22:12:34.144202
+SELECT * FROM users WHERE age = 30,SELECT * FROM users WHERE age = 30,1,10730,983,,,2026-04-05 22:12:36.069536
+SELECT * FROM users WHERE age = 30,SELECT * FROM users WHERE age = 30,1,10730,983,,,2026-04-05 22:12:37.288050
